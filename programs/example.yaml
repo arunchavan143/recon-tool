@@ -1,0 +1,48 @@
+program: example-bugbounty
+scope:
+  domains:
+    - example.com
+    - "*.example.com"
+  exclude:
+    - "test.example.com"
+  cloud_keywords:
+    - example
+    - example-corp
+
+stages:
+  subdomain:
+    enabled: true
+    tools: [subfinder, amass, assetfinder, findomain, crtsh]
+  dns_resolve:
+    enabled: true
+  cloud_enum:
+    enabled: true
+  http_probe:
+    enabled: true
+    rate_limit: 50
+  port_scan:
+    enabled: false
+    active: true
+  url_archive:
+    enabled: true
+  param_passive:
+    enabled: true
+  param_active:
+    enabled: false
+    active: true
+  crawl:
+    enabled: true
+    active: true
+    depth: 3
+  js_secrets:
+    enabled: true
+  categorize:
+    enabled: true
+  vuln_scan:
+    enabled: true
+    active: true
+    nuclei_severity: [critical, high, medium]
+    intrusive: false
+
+ignore_categories: []
+rules_override: null

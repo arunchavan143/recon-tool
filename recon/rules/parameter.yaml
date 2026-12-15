@@ -1,0 +1,78 @@
+rules:
+  - id: p_id
+    category: idor_surface
+    weight: 65
+    regex: '(?i)^(id|uid|user|user_id|account|account_id|profile|order|order_id|item|item_id|doc|document|record|ref|reference)$'
+    vuln_hints: [idor, bola, broken_access_control]
+
+  - id: p_redirect
+    category: open_redirect_surface
+    weight: 70
+    regex: '(?i)^(redirect|redirect_uri|redirect_url|next|return|return_to|returnurl|dest|destination|target|url|uri|goto|continue|forward|callback|callback_url)$'
+    vuln_hints: [open_redirect, ssrf, xss]
+
+  - id: p_cmd
+    category: command_injection_surface
+    weight: 90
+    regex: '(?i)^(cmd|exec|command|shell|system|run|execute|ping|host|domain|ip|target|process|script)$'
+    vuln_hints: [command_injection, rce]
+
+  - id: p_sql
+    category: sqli_surface
+    weight: 80
+    regex: '(?i)^(query|sql|search|q|filter|where|select|order|sort|orderby|group|having|table|column|field)$'
+    vuln_hints: [sqli, nosqli]
+
+  - id: p_file
+    category: path_traversal_surface
+    weight: 80
+    regex: '(?i)^(file|filename|path|filepath|dir|directory|folder|download|upload|template|page|include|require|view|doc|document|image)$'
+    vuln_hints: [lfi, path_traversal, unrestricted_upload, ssti]
+
+  - id: p_template
+    category: ssti_surface
+    weight: 75
+    regex: '(?i)^(template|layout|theme|view|page|content|body|format|render)$'
+    vuln_hints: [ssti, xss]
+
+  - id: p_ssrf
+    category: ssrf_surface
+    weight: 85
+    regex: '(?i)^(url|uri|host|domain|endpoint|proxy|fetch|webhook|callback|image|avatar|link|source|src|dest|target|remote|feed|import)$'
+    vuln_hints: [ssrf, open_redirect]
+
+  - id: p_auth
+    category: auth_param
+    weight: 70
+    regex: '(?i)^(token|access_token|api_key|apikey|key|secret|password|pass|pwd|auth|authorization|session|jwt|bearer|signature|sig)$'
+    vuln_hints: [secrets_leakage, auth_bypass, jwt_issues]
+
+  - id: p_priv
+    category: privilege_param
+    weight: 80
+    regex: '(?i)^(role|is_admin|admin|privilege|privileged|level|permission|perms|access|scope|type|group|user_type|account_type)$'
+    vuln_hints: [mass_assignment, privilege_escalation, broken_access_control]
+
+  - id: p_pii
+    category: pii_param
+    weight: 60
+    regex: '(?i)^(email|phone|mobile|name|first_name|last_name|address|ssn|dob|credit|card|card_number|cvv|iban|passport|national_id)$'
+    vuln_hints: [pii_leakage, idor, xss]
+
+  - id: p_xml
+    category: xxe_surface
+    weight: 80
+    regex: '(?i)^(xml|data|payload|body|content|soap|wsdl)$'
+    vuln_hints: [xxe, deserialization]
+
+  - id: p_jsonp
+    category: jsonp_surface
+    weight: 60
+    regex: '(?i)^(callback|jsonp|cb|function|handler)$'
+    vuln_hints: [jsonp_hijacking, xss]
+
+  - id: p_debug
+    category: debug_param
+    weight: 75
+    regex: '(?i)^(debug|test|admin|internal|verbose|trace|dev|mode|source|raw|format)$'
+    vuln_hints: [info_disclosure, debug_enabled]

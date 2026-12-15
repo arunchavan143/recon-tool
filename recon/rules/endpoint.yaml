@@ -1,0 +1,66 @@
+rules:
+  - id: ep_admin
+    category: admin_panel
+    weight: 70
+    regex: '(?i)/(admin|administrator|manage|manager|console|backend|controlpanel)(/|$)'
+    vuln_hints: [broken_access_control, default_creds, auth_bypass]
+
+  - id: ep_debug
+    category: debug_exposure
+    weight: 90
+    regex: '(?i)/(debug|phpinfo|actuator|heapdump|trace|status|server-status|metrics|env|config|configuration)(/|$)'
+    vuln_hints: [info_disclosure, rce_via_actuator, secrets_leakage]
+
+  - id: ep_vcs
+    category: source_disclosure
+    weight: 95
+    regex: '(?i)/(\.git|\.svn|\.hg|\.env|\.aws|\.ssh|\.DS_Store|web\.config|composer\.lock|package\.json|\.htaccess)(/|$)'
+    vuln_hints: [source_code_disclosure, secrets_leakage, credential_exposure]
+
+  - id: ep_graphql
+    category: graphql
+    weight: 75
+    regex: '(?i)/(graphql|gql|graphiql|playground|voyager|altair)(/|$)'
+    vuln_hints: [introspection_enabled, authz_flaw, batching_dos, idor]
+
+  - id: ep_swagger
+    category: api_docs
+    weight: 65
+    regex: '(?i)/(swagger|api-docs|openapi|redoc|docs)(/|\.json|\.yaml)'
+    vuln_hints: [api_exposure, authz_flaw, idor]
+
+  - id: ep_upload
+    category: file_upload
+    weight: 80
+    regex: '(?i)/(upload|uploads|import|file-upload|attachment|attachments)(/|$)'
+    vuln_hints: [unrestricted_upload, path_traversal, xss_via_file]
+
+  - id: ep_proxy
+    category: ssrf_surface
+    weight: 85
+    regex: '(?i)/(proxy|fetch|url|webhook|callback|redirect|forward|link|preview|render|screenshot|load)(/|$)'
+    vuln_hints: [ssrf, open_redirect, xss]
+
+  - id: ep_auth
+    category: auth_flow
+    weight: 70
+    regex: '(?i)/(login|signin|signup|register|logout|reset|forgot|password|token|session|oauth|sso|verify|confirm|invite)(/|$)'
+    vuln_hints: [auth_bypass, account_takeover, session_fixation, open_redirect]
+
+  - id: ep_injection
+    category: injection_surface
+    weight: 75
+    regex: '(?i)/(search|query|filter|sort|report|export|render|template|view|exec|cmd|shell|run|eval|ping|lookup|dns)(/|$)'
+    vuln_hints: [sqli, nosqli, ssti, command_injection, xss]
+
+  - id: ep_backup
+    category: backup_exposure
+    weight: 90
+    regex: '(?i)(/|\.)(bak|old|backup|backups|copy|orig|save|swp|tmp|zip|tar|tar\.gz|rar|7z|sql|sql\.gz|db|dump)(/|$)'
+    vuln_hints: [backup_exposure, secrets_leakage, data_leakage]
+
+  - id: ep_cgi
+    category: legacy_cgi
+    weight: 70
+    regex: '(?i)/cgi-bin/'
+    vuln_hints: [command_injection, path_traversal, outdated_software]

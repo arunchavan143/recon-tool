@@ -1,0 +1,63 @@
+rules:
+  - id: sub_admin
+    category: admin_panel
+    weight: 70
+    regex: '(?i)(^|[.\-])(admin|administrator|panel|dashboard|console|manage|manager)([.\-]|$)'
+    vuln_hints: [broken_access_control, default_creds, outdated_software, info_disclosure]
+    why: "Admin panels often expose auth bypass, default creds, outdated frameworks"
+
+  - id: sub_internal
+    category: internal_exposure
+    weight: 85
+    regex: '(?i)(^|[.\-])(internal|intranet|corp|private|lan|local|devint)([.\-]|$)'
+    vuln_hints: [broken_access_control, info_disclosure, ssrf]
+    why: "Internal hosts exposed publicly = high-value target"
+
+  - id: sub_staging
+    category: non_production
+    weight: 60
+    regex: '(?i)(^|[.\-])(dev|test|qa|uat|staging|stage|preprod|demo|sandbox|beta|old|legacy|tmp|temp)([.\-]|$)'
+    vuln_hints: [debug_enabled, weak_auth, info_disclosure, outdated_software]
+    why: "Non-prod environments often lack hardening"
+
+  - id: sub_api
+    category: api
+    weight: 65
+    regex: '(?i)(^|[.\-])(api|api-gw|gateway|rest|graphql|gql|ws|websocket)([.\-]|$)'
+    vuln_hints: [idor, bola, mass_assignment, jwt_issues, cors, rate_limit_bypass]
+    why: "APIs commonly suffer authorization and object-level flaws"
+
+  - id: sub_cloud_storage
+    category: cloud_storage
+    weight: 80
+    regex: '(?i)(^|[.\-])(s3|bucket|storage|blob|cdn|assets|static|media|files|uploads|backup)([.\-]|$)'
+    vuln_hints: [public_bucket, data_leakage, backup_exposure, cloud_metadata_ssrf]
+    why: "Storage hosts frequently misconfigured public"
+
+  - id: sub_devops
+    category: devops_exposure
+    weight: 75
+    regex: '(?i)(^|[.\-])(jira|jenkins|gitlab|github|bitbucket|ci|cd|build|drone|argo|sonar|nexus|artifactory|grafana|kibana|prometheus|monitoring)([.\-]|$)'
+    vuln_hints: [default_creds, auth_bypass, info_disclosure, rce_via_plugin]
+    why: "DevOps tooling is a high-value target with known CVEs"
+
+  - id: sub_auth
+    category: auth
+    weight: 70
+    regex: '(?i)(^|[.\-])(sso|auth|oauth|login|idp|identity|accounts|account|portal|signin)([.\-]|$)'
+    vuln_hints: [auth_bypass, oauth_misconfig, session_fixation, open_redirect]
+    why: "Auth surfaces carry OAuth/session/redirect classes"
+
+  - id: sub_finance
+    category: sensitive_business
+    weight: 80
+    regex: '(?i)(^|[.\-])(finance|billing|payment|pay|invoice|wallet|bank|checkout|stripe|paypal)([.\-]|$)'
+    vuln_hints: [idor, broken_access_control, logic_flaw, pii_leakage]
+    why: "Business-logic and financial data targets"
+
+  - id: sub_email
+    category: email_infra
+    weight: 45
+    regex: '(?i)(^|[.\-])(mail|smtp|imap|pop|webmail|mx|autodiscover|exchange|owa)([.\-]|$)'
+    vuln_hints: [info_disclosure, phishing_surface, relay_misconfig]
+    why: "Mail infra often leaks user enumeration or misconfigured relays"
